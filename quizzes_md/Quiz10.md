@@ -1,7 +1,11 @@
-Quiz 10 – Randomisation, Bootstrapping, and Monte Carlo Methods (Week 11 Material)
+Quiz 10 – Randomisation, Bootstrapping, and Monte Carlo Methods
 =========================
 
-This quiz focuses on the material from Week 11 in the lab workbook: randomisation, bootstrapping, and Monte Carlo methods. No data are needed to answer these questions. There is no time limit, and you can revise and resubmit your answers.
+**Before you start**
+
+This practice quiz covers randomisation, bootstrapping, and Monte Carlo methods. See [Chapter 35: Randomisation](https://bradduthie.github.io/stats/Chapter_35.html) in the stats book, including the sections on randomisation approaches, hypothesis testing, assumptions, and bootstrapping.
+
+No datasets are needed to answer these questions. There is no time limit, and you can revise and resubmit your answers.
 
 Question 1
 ---------------------------
@@ -16,7 +20,9 @@ Answer 1
 - [ ] Only the randomisation approach can be used to calculate confidence intervals
 - [X] The randomisation approach makes fewer assumptions about the data
 
-[Correct answer: The randomisation approach makes fewer assumptions about the data -- Explanation: Randomisation approaches make fewer assumptions about the underlying data than traditional parametric approaches. They are not inherently faster, and they are not the only way to calculate confidence intervals. See Section 34.4 of the workbook.]
+[Correct answer: The randomisation approach makes fewer assumptions about the data -- Explanation: Randomisation approaches can make **fewer assumptions about the underlying data** than traditional parametric approaches. For a two-species comparison, the observed species labels can be permuted under the null hypothesis to build a reference distribution without requiring the same distributional assumptions as a standard parametric t-test. This is the potential advantage identified in [Section 35.4 of the stats book](https://bradduthie.github.io/stats/Chapter_35.html#randomisation-assumptions).
+
+Randomisation does not eliminate every assumption: the validity of permuting labels still depends on the study design and exchangeability under the null hypothesis. It is also not inherently faster than a t-test; repeatedly recalculating a test statistic can be computationally more expensive. Randomisation by itself does not make a sample more representative or make generalisation to the whole population easier, because population generalisation depends primarily on how observations were sampled. Finally, randomisation is not the only approach that can produce confidence intervals; parametric methods and bootstrapping can also be used.]
 
 Question 2
 ---------------------------
@@ -28,7 +34,11 @@ Answer 2
 
 {0.058, margin=0}
 
-[Correct answer: 0.058 -- Explanation: Add one for the observed result to both the numerator and denominator: $p = (57 + 1)/(999 + 1) = 58/1000 = 0.058$. The added observation prevents an estimated p-value of zero and gives the unbiased randomisation-test estimate. See Section 34.3 of the workbook.]
+[Correct answer: 0.058 -- Explanation: The randomisation p-value is based on how many results are at least as extreme as the observed result. Here, the relevant statistic is the magnitude of the difference between the two species' mean ovipositor lengths. There are **57** randomised mean differences whose magnitudes exceed the magnitude of the actual difference. To obtain the recommended unbiased estimate, include the observed result by adding 1 to both the number of extreme results and the total number of results:
+
+$p = \frac{57 + 1}{999 + 1} = \frac{58}{1000} = 0.058$.
+
+The numerator is 57 randomised exceedances plus the one observed dataset, and the denominator is 999 randomisations plus that same observation. Adding the observation prevents an estimated p-value of zero and gives the standard unbiased randomisation-test estimate. The answer to three decimal places is therefore **0.058**, indicating that approximately 5.8% of the reference results are this extreme or more extreme under the randomisation null distribution. For further explanation, see [Section 35.3 of the stats book](https://bradduthie.github.io/stats/Chapter_35.html#randomisation-for-hypothesis-testing).]
 
 Question 3
 ---------------------------
@@ -45,7 +55,17 @@ Answer 3
 - [X] ANOVA
 - [ ] Chi-square test
 
-[Correct answers: Linear regression, Independent samples t-test, Randomisation test, and ANOVA -- Explanation: A linear regression with a binary group indicator, an independent samples t-test, a randomisation test, and a one-way ANOVA can all compare two group means. The Canvas comments list the latter three; linear regression is also valid for the question as worded. A Spearman correlation assesses monotonic association, while a Chi-square test is used here for counts rather than group means. See Chapters 21.2, 27.1, 31, and 34.2 of the workbook.]
+[Correct answers: Linear regression, Independent samples t-test, Randomisation test, and ANOVA -- Explanation: Four of the listed approaches can test whether two groups have the same mean:
+
+**Linear regression** is valid when the grouping variable is represented by a binary indicator (dummy variable). With one group coded 0 and the other coded 1, the intercept represents the reference group's mean and the slope represents the difference between the two group means. Testing whether that slope equals zero therefore tests the null hypothesis of equal group means. Regression is discussed in [Chapter 32 of the stats book](https://bradduthie.github.io/stats/Chapter_32.html).
+
+An **independent samples t-test** directly tests the null hypothesis that two independent population means are equal, subject to its assumptions. See [Section 22.2](https://bradduthie.github.io/stats/Chapter_22.html#independent-samples-t-test).
+
+A **randomisation test** can repeatedly reassign the two group labels under the null hypothesis, recalculate the difference in group means each time, and compare the observed difference with this randomisation distribution. See [Section 35.3](https://bradduthie.github.io/stats/Chapter_35.html#randomisation-for-hypothesis-testing).
+
+A **one-way ANOVA** with a single categorical predictor containing two groups also tests equality of the group means. With exactly two groups, its F statistic is the square of the corresponding independent-samples t statistic and gives the same two-sided p-value under the usual model. See [Chapter 24](https://bradduthie.github.io/stats/Chapter_24.html).
+
+**Spearman rank correlation** assesses monotonic association between two variables using ranks; it is not, as listed, a direct test that two group means are equal. A **Chi-square test** is used for frequencies or associations between categorical variables, not for comparing numerical group means in this setting. Therefore, select Linear regression, Independent samples t-test, Randomisation test, and ANOVA.]
 
 Question 4
 ---------------------------
@@ -57,7 +77,11 @@ Answer 4
 
 {9.4, margin=0}
 
-[Correct answer: 9.4 -- Explanation: Bootstrap sampling is sampling with replacement. The lowest possible mean is therefore the smallest observed value, 9.4, obtained only if every resampled observation is 9.4. This is extremely unlikely, but it is possible.]
+[Correct answer: 9.4 -- Explanation: A bootstrap resample draws a new sample of the same size from the observed values **with replacement**. There are 12 observed values, so each bootstrap mean is calculated from 12 new draws, and any observed value can be selected once, more than once, or not at all.
+
+The smallest observed value is **9.4**. No bootstrap mean can be below 9.4 because every value entering the calculation is at least 9.4. The minimum is theoretically attainable only in the unusual resample for which all 12 draws are 9.4. In that case, the bootstrap mean is $(12 \times 9.4)/12 = 9.4$.
+
+On each independent draw, the probability of selecting 9.4 is $1/12$, so the probability that all 12 draws equal 9.4 is $P = (1/12)^{12} \approx 0.0000000000001122$. This is extremely unlikely, but it is possible. Repeating the bootstrap procedure 999 times does not change this theoretical minimum and does not guarantee that such an extreme resample will actually occur.]
 
 Question 5
 ---------------------------
@@ -72,4 +96,6 @@ Answer 5
 - [X] Monte Carlo
 - [ ] None of the above
 
-[Correct answer: Monte Carlo -- Explanation: A Monte Carlo procedure generates data from a specified model rather than resampling the existing observations. Resampling and bootstrapping derive their distributions from the observed data. See Section 34.6 of the workbook.]
+[Correct answer: Monte Carlo -- Explanation: **Monte Carlo** is the approach that does not need to derive its null distribution by resampling the existing observations. Instead, it generates new synthetic datasets from a fully specified model or distribution under the null hypothesis, then calculates the test statistic for each generated dataset to approximate the null distribution. For broader background on randomisation and bootstrapping, see [Chapter 35 of the stats book](https://bradduthie.github.io/stats/Chapter_35.html). The distinction here is that the Monte Carlo procedure generates a null distribution without resampling the existing data.
+
+By contrast, resampling and bootstrapping construct samples from the observed data itself; bootstrapping specifically samples observations with replacement. Therefore, Resampling and Bootstrapping do derive their reference distributions from existing data, and 'None of the above' is not correct.]

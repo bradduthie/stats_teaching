@@ -159,17 +159,17 @@ check_question <- function(q, answer) {
   stop("Unknown question type: ", q$type)
 }
 
-# ---------- Quiz content: Week 5 (Canvas; lower and upper CI answer files combined) ----------
+# ---------- Quiz content ----------
 questions <- list(
   list(
     id = "q1", type = "numeric", correct = 2.6, tolerance = 0, sigfigs = 2,
     text = "What is the standard error of player score across all players? Report your answer to <strong>2 significant figures</strong>, and do not include units.",
-    explanation = "In Jamovi, go to Exploration → Descriptives, put Score in Variables, and select 'Std error of Mean'. The standard error is 2.59, which is 2.6 to two significant figures."
+    explanation = "To find the standard error, navigate to 'Exploration', then 'Descriptives' in the jamovi toolbar. Next, move the variable 'Score' to the Variables box. Scroll down to the 'Statistics' drop-down menu and make sure that 'Std error of Mean' is checked. The Descriptives table that appears to the right will include a row for the standard error. The value will be 2.59, which is 2.6 when rounded to 2 significant figures."
   ),
   list(
     id = "q2", type = "numeric", correct = 3.81, tolerance = 0, decimals = 2,
     text = "What is the standard error of player scores for players who choose a large dam? Report your answer to <strong>2 decimal places</strong>, and do not include units.",
-    explanation = "In Exploration → Descriptives, put Score in Variables and Dam_size in 'Split by', then select 'Std error of Mean'. For the large-dam group, the standard error is 3.808, which rounds to 3.81."
+    explanation = "To find the standard error, navigate to 'Exploration', then 'Descriptives' in the jamovi toolbar. Next, move the variable 'Score' to the Variables box, then the variable 'Dam_size' to the 'Split by' box. Scroll down to the 'Statistics' drop-down menu and make sure that 'Std error of Mean' is checked. The Descriptives table that appears to the right will include a row for the standard error for each dam size. For players who chose a large dam, the value will be 3.808, which is 3.81 when rounded to 2 decimal places."
   ),
   list(
     id = "q3", type = "numeric_pair",
@@ -178,14 +178,14 @@ questions <- list(
       list(id = "lower", label = "Lower 95% CI", correct = 90.8, tolerance = 0, decimals = 1),
       list(id = "upper", label = "Upper 95% CI", correct = 101.1, tolerance = 0, decimals = 1)
     ),
-    explanation = "In Exploration → Descriptives, put Score in Variables and select 'Confidence interval for the Mean'. Jamovi gives a lower bound of 90.76 and an upper bound of 101.1. To one decimal place, these are 90.8 and 101.1."
+    explanation = "To find the 95% confidence intervals, navigate to 'Exploration', then 'Descriptives' in the jamovi toolbar. Next, move the variable 'Score' to the Variables box. Scroll down to the 'Statistics' drop-down menu and make sure that 'Confidence interval for the Mean' is checked, with 95 in the confidence-level box. The Descriptives table that appears to the right will include rows for '95% CI mean lower bound' and '95% CI mean upper bound'. The values will be 90.76 for the lower CI and 101.1 for the upper CI. When rounded to 1 decimal place, the answer is therefore Lower 95% CI = 90.8 and Upper 95% CI = 101.1."
   ),
   list(
     id = "q4", type = "single",
-    text = "In Question 3, what distribution did Jamovi use to calculate the 95% confidence intervals?",
+    text = "In Question 3, what distribution did jamovi use to calculate the 95% confidence intervals?",
     options = c("Poisson distribution", "t-distribution", "normal distribution", "binomial distribution", "uniform distribution", "None of the above"),
     correct = "t-distribution",
-    explanation = "Jamovi uses a t-distribution for confidence intervals in the Descriptives menu. A normal distribution can approximate such intervals for large samples, but statistical software such as Jamovi and R uses the t-distribution to correct for finite sample size. See Chapter 18 and the Week 5 practical."
+    explanation = "jamovi uses a t-distribution to calculate confidence intervals in the Descriptives menu. This is mentioned in <a href='https://bradduthie.github.io/stats/Chapter_18.html'>Chapter 18</a> of the stats book and in <a href='https://bradduthie.github.io/stats/Chapter_20.html#confidence-intervals-with-distraction'>Section 20.1, Confidence intervals with distrACTION</a>. Another sensible answer would be 'normal distribution', which could be used to calculate CIs (especially for large sample sizes), but statistical software such as jamovi and R will use the t-distribution here to correct for finite sample size."
   ),
   list(
     id = "q5", type = "numeric_pair",
@@ -194,7 +194,19 @@ questions <- list(
       list(id = "lower", label = "Lower 95% CI", correct = 0.09, tolerance = 0, decimals = 2),
       list(id = "upper", label = "Upper 95% CI", correct = 0.26, tolerance = 0, decimals = 2)
     ),
-    explanation = "The frequency table gives 40 large, 13 medium, and 21 small dams, so $\\hat{p} = 13/74 = 0.1756757$. For a proportion, $SE = \\sqrt{\\hat{p}(1-\\hat{p})/n}$. Using $\\hat{p} \\pm 1.96SE$ gives lower and upper limits of approximately 0.09 and 0.26 after rounding to two decimal places."
+    explanation = paste0(
+      "To do this, first navigate to 'Exploration', then 'Descriptives' in the jamovi toolbar. Next, move the variable 'Dam_size' to the Variables box, then check the 'Frequency tables' box below. A table of frequencies will appear on the panel to the right with counts for large (40), medium (13), and small (21) dam sizes. To get the proportion of people who chose a medium dam size, divide 13 by the total 40 + 13 + 21 dams: $13/74 = 0.1756757$. Next, use the formula introduced in <a href='https://bradduthie.github.io/stats/Chapter_18.html#binomial-distribution-cis'>Section 18.2</a> to find the standard error of the proportion ($p$):<br>",
+      "$SE(p) = \\sqrt{\\frac{p(1-p)}{N}}$.<br><br>",
+      "The calculation is therefore:<br>",
+      "$SE(p) = \\sqrt{\\frac{0.1756757(1-0.1756757)}{74}} = 0.04423734$.<br><br>",
+      "With this calculation made, we can use the general formulae for lower and upper confidence intervals:<br>",
+      "$LCI = \\bar{x} - (z \\times SE)$,<br>",
+      "$UCI = \\bar{x} + (z \\times SE)$.<br><br>",
+      "The z-score associated with 95% confidence intervals is 1.96. This was also mentioned in <a href='https://bradduthie.github.io/stats/Chapter_18.html#normal-distribution-cis'>Section 18.1</a> of the stats book; you can use the <a href='https://bradduthie.github.io/stats/app/zandp/'>interactive application</a> to visualise it more clearly. If we put our values into the above equations, we get:<br>",
+      "$LCI = 0.1756757 - (1.96 \\times 0.04423734) = 0.08897051$,<br>",
+      "$UCI = 0.1756757 + (1.96 \\times 0.04423734) = 0.2623809$.<br><br>",
+      "When rounding these results to 2 decimal places, we get the final answer of LCI = 0.09 and UCI = 0.26."
+    )
   ),
   list(
     id = "q6", type = "numeric_pair",
@@ -203,7 +215,7 @@ questions <- list(
       list(id = "lower", label = "Lower 99% CI", correct = 67.3, tolerance = 0, decimals = 1),
       list(id = "upper", label = "Upper 99% CI", correct = 103.1, tolerance = 0, decimals = 1)
     ),
-    explanation = "In Exploration → Descriptives, put Score in Variables and OS in 'Split by'. Select 'Confidence interval for the Mean' and set the confidence level to 99%. For iPhone users, the limits are 67.32 and 103.1, which become 67.3 and 103.1 to one decimal place."
+    explanation = "To find the 99% confidence intervals, navigate to 'Exploration', then 'Descriptives' in the jamovi toolbar. Next, move the variable 'Score' to the Variables box and put 'OS' in the 'Split by' box. Scroll down to the 'Statistics' drop-down menu and make sure that 'Confidence interval for the Mean' is checked and '99' is in the box next to it. The Descriptives table that appears to the right will include rows for '99% CI mean lower bound' and '99% CI mean upper bound', split by OS. For players who use an iPhone, the values will be 67.32 for the lower CI and 103.1 for the upper CI. When rounded to 1 decimal place, the answer is therefore Lower 99% CI = 67.3 and Upper 99% CI = 103.1."
   ),
   list(
     id = "q7", type = "numeric_pair",
@@ -212,7 +224,18 @@ questions <- list(
       list(id = "lower", label = "Lower 95% CI", correct = 73.1, tolerance = 0, decimals = 1),
       list(id = "upper", label = "Upper 95% CI", correct = 97.3, tolerance = 0, decimals = 1)
     ),
-    explanation = "For iPhone users, the mean is 85.23 and the standard error is 6.179. Using the normal 95% multiplier, $85.23 \\pm 1.96(6.179)$, gives approximately 73.1 and 97.3 to one decimal place."
+    explanation = paste0(
+      "To answer this question, you first needed to find the mean and standard error of scores for players who use an iPhone. You can do this in the Descriptives menu of jamovi by moving 'Score' to Variables, splitting scores by 'OS', and selecting 'Mean' and 'Std error of Mean' under 'Statistics'. For iPhone users, the output gives:<br><br>",
+      "Mean = 85.23<br>",
+      "Standard error = 6.179<br><br>",
+      "Next, use the formula for calculating confidence intervals, first introduced in <a href='https://bradduthie.github.io/stats/Chapter_18.html#normal-distribution-cis'>Section 18.1</a>:<br>",
+      "$LCI = \\bar{x} - (z \\times SE)$,<br>",
+      "$UCI = \\bar{x} + (z \\times SE)$.<br><br>",
+      "The z-scores associated with 95% of the probability density in a standard normal distribution (a distribution with mean 0 and standard deviation 1) are -1.96 and 1.96, so 1.96 is the value we need to use in the formulae above; that is, we multiply the SE by 1.96. Substituting the iPhone mean and standard error gives:<br>",
+      "$LCI = 85.23 - (1.96 \\times 6.179) = 73.11916$,<br>",
+      "$UCI = 85.23 + (1.96 \\times 6.179) = 97.34084$.<br><br>",
+      "When rounded to 1 decimal place, the correct answer is therefore LCI = 73.1 and UCI = 97.3. To get the correct z-score, in addition to consulting <a href='https://bradduthie.github.io/stats/Chapter_18.html#normal-distribution-cis'>Section 18.1</a>, you could have used the distrACTION module or the <a href='https://bradduthie.github.io/stats/app/zandp/'>interactive application</a> from that chapter."
+    )
   ),
   list(
     id = "q8", type = "numeric_pair",
@@ -221,7 +244,7 @@ questions <- list(
       list(id = "lower", label = "Lower 95% CI", correct = 72.2, tolerance = 0, decimals = 1),
       list(id = "upper", label = "Upper 95% CI", correct = 98.3, tolerance = 0, decimals = 1)
     ),
-    explanation = "Using Exploration → Descriptives with Score split by OS and a 95% confidence interval gives limits of 72.19 and 98.27 for iPhone users. These round to 72.2 and 98.3. The t multiplier is slightly larger than 1.96 because it accounts for finite sample size."
+    explanation = "To find the 95% confidence intervals, navigate to 'Exploration', then 'Descriptives' in the jamovi toolbar. Next, move the variable 'Score' to the Variables box, and put 'OS' in the 'Split by' box. Scroll down to the 'Statistics' drop-down menu and make sure that 'Confidence interval for the Mean' is checked, with 95 in the confidence-level box. The Descriptives table that appears to the right will include rows for '95% CI mean lower bound' and '95% CI mean upper bound', split by OS. For players who use an iPhone, the values will be 72.19 for the lower CI and 98.27 for the upper CI. When rounded to 1 decimal place, the answer is therefore Lower 95% CI = 72.2 and Upper 95% CI = 98.3. These differ from the normal-distribution limits because jamovi uses a t multiplier, rather than z = 1.96, to account for finite sample size."
   ),
   list(
     id = "q9", type = "single",
@@ -234,7 +257,7 @@ questions <- list(
       "It is impossible to determine this"
     ),
     correct = "normal distribution because the confidence intervals are narrower",
-    explanation = "The normal-distribution interval is narrower: its z multiplier is 1.96, whereas the corresponding t multiplier is larger for a finite sample. Thus the normal calculation appears to express greater precision, although the t interval appropriately accounts for estimating the population standard deviation from a finite sample."
+    explanation = "The normal distribution appears to express more confidence because its confidence interval (the difference between the LCI and UCI) is smaller when using z-scores rather than the t-scores calculated in jamovi. The normal 95% multiplier is 1.96, whereas the corresponding t multiplier is larger for a finite sample, so the normal calculation produces the narrower interval and appears more precise. The t interval nevertheless appropriately accounts for estimating the population standard deviation from a finite sample."
   ),
   list(
     id = "q10", type = "single",
@@ -248,9 +271,16 @@ questions <- list(
       "Confidence intervals calculated from the normal distribution, but not the t-distribution, pool the standard error across the entire dataset"
     ),
     correct = "Confidence intervals calculated from the normal distribution, but not the t-distribution, assume a very large sample size",
-    explanation = "The normal calculation effectively relies on a very large (technically infinite) sample size and therefore gives an over-precise interval for a finite sample. The t-distribution corrects for finite sample size, which is why Jamovi uses it automatically. Both approaches assume independent observations; neither explanation concerns pooling standard error across the whole dataset. See Chapter 18."
+    explanation = "The normal distribution assumes a very large (technically infinite) sample size, and this causes our confidence in the mean to be over-estimated for a finite sample. To correct for a small sample size, we need to use the t-distribution, which is what jamovi does automatically. Both approaches assume independent observations; the difference is not that either approach pools the standard error across the entire dataset. See <a href='https://bradduthie.github.io/stats/Chapter_19.html'>Chapter 19</a> of the stats book for more details."
   )
 )
+
+# ---------- Public stats-book links ----------
+stats_chapter <- function(number, label = NULL) {
+  if (is.null(label)) label <- paste("Chapter", number)
+  tags$a(href = paste0("https://bradduthie.github.io/stats/Chapter_", number, ".html"),
+         label, target = "_blank", rel = "noopener noreferrer")
+}
 
 # ---------- UI ----------
 ui <- fluidPage(
@@ -280,12 +310,19 @@ ui <- fluidPage(
   div(
     id = "quiz-container",
     titlePanel("Statistics Quiz 5"),
-    div(
-      style = "margin-bottom: 25px; line-height: 1.45;",
-      tags$p("This practice quiz covers probability models, their interpretation, and the central limit theorem. There is no time limit, and you can revise and resubmit your answers."),
-      tags$p("Use the ", tags$a(href = "https://bradduthie.github.io/stats_teaching/Quiz5/power_up.csv", "power_up.csv", download = "power_up.csv"),
-             " dataset from the Week 4 lab (download it before starting). The data are described in ", tags$a(href = "https://bradduthie.github.io/SCIU4T4/Chapter_16.html", "Chapter 16", target = "_blank", rel = "noopener noreferrer"),
-             " of the lab workbook. Each row is one player, with player ID, operating system, dam-size choice, biodiversity, community and energy investments, and final score.")
+    wellPanel(
+      id = "quiz-intro",
+      tags$h4("Before you start"),
+      tags$p("This practice quiz covers probability models and their interpretation, the ",
+             stats_chapter(16, "Central Limit Theorem (Chapter 16)"), ", ",
+             stats_chapter(18, "confidence intervals (Chapter 18)"), ", and ",
+             stats_chapter(19, "t-intervals (Chapter 19)"), "."),
+      tags$p("To answer the questions, download the ",
+             tags$strong(tags$a(href = "https://bradduthie.github.io/stats/data/power_up.csv", "power_up.csv", download = "power_up.csv")),
+             " dataset introduced in ", stats_chapter(17, "Chapter 17: Probability and simulation"),
+             ". It contains observations from players of the video game Power Up!, which explores environmental justice and hydropower."),
+      tags$p("Each player has an ID (Player_ID), operating system (OS), dam-size choice (Dam_size), biodiversity investment (Biodiversity), community investment (Community), energy investment (Energy), and final score (Score)."),
+      tags$p("There is no time limit, and you can revise and resubmit your answers.")
     ),
     uiOutput("quiz_ui"),
     actionButton("submit", "Submit Answers", class = "btn-primary btn-lg"), br(), br()

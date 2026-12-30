@@ -141,7 +141,7 @@ questions <- list(
   list(id = "q4", type = "numeric", decimals = 1,
        text = "What is the inter-quartile range of hours of sleep per night (column 'Sleep') in the students dataset, as calculated in jamovi? Write your answer to 1 decimal place, and do not include units in your answer.",
        correct = 0.5,
-       explanation = "Incorrect. To calculate this, you needed to open the dataset in Jamovi, then navigate to the 'Analyses' tab and choose 'Exploration', then 'Descriptives' from the pulldown menu. Place 'Sleep' in the Variables box. Next, go to the 'Statistics' pulldown below and make sure that 'Percentiles' is checked. The IQR is the difference between Q3 (7.2) and Q1 (6.7), which equals 0.5."
+       explanation = "Incorrect. To calculate this, you needed to open the dataset in jamovi, then navigate to the 'Analyses' tab and choose 'Exploration', then 'Descriptives' from the pulldown menu. Place 'Sleep' in the Variables box. Next, go to the 'Statistics' pulldown below and make sure that 'Percentiles' is checked. The IQR is the difference between Q3 (7.2) and Q1 (6.7), which equals 0.5."
   ),
   # Q5 - multiple answer (bar chart, pie chart)
   list(id = "q5", type = "multiple",
@@ -174,13 +174,13 @@ questions <- list(
   list(id = "q7", type = "numeric", sigfigs = 2,
        text = "In a new column of data, calculate the natural log (i.e., 'ln') of distance walked per day (column 'Distance_walked'). What is the mean of this logged dataset? Write your answer to 2 significant figures, and do not include units in your answer.",
        correct = -0.19,
-       explanation = "Incorrect. To answer this question, you needed to go to the Data tab in Jamovi and Compute a new variable. Choose LN from the function box ($f_{x}$), then put 'Distance_walked' within the parentheses, so the formula reads '=LN(Distance_walked)'. Once this new column is created, you then need to go to Exploration and Descriptives, and put the newly created logged Distance walked in the 'Variables' box.  You will see that the mean of the logged dataset is -0.188, which to 2 significant figures is -0.19."
+       explanation = "Incorrect. To answer this question, you needed to go to the Data tab in jamovi and Compute a new variable. Choose LN from the function box ($f_{x}$), then put 'Distance_walked' within the parentheses, so the formula reads '=LN(Distance_walked)'. Once this new column is created, you then need to go to Exploration and Descriptives, and put the newly created logged Distance walked in the 'Variables' box.  You will see that the mean of the logged dataset is -0.188, which to 2 significant figures is -0.19."
   ),
   # Q8 - numeric, 1 decimal
   list(id = "q8", type = "numeric", decimals = 1,
        text = "What is the coefficient of variation of distance walked per day (column 'Distance_walked')? Write your answer as a percentage (not a proportion) to 1 decimal place, but **do not** include the percentage symbol (%) in your answer (hint: do not round until the last step of your calculations).",
        correct = 92.8,
-       explanation = "Incorrect. To calculate this, you needed to open the dataset in Jamovi, then navigate to the 'Analyses' tab and choose 'Exploration', then 'Descriptives' from the pulldown menu. Place 'Distance_walked' in the Variables box. Next, go to the 'Statistics' pulldown below and make sure that 'Mean' and 'Standard deviation' are checked. The Descriptives table will show that the Mean is 1.22793 and the Standard deviation is 1.13912 km. To get the coefficient of variation, we need to divide: 1.13912/1.22793 = 0.927675. As a percentage this is 92.7675%, rounded to 1 decimal place gives 92.8."
+       explanation = "Incorrect. To calculate this, you needed to open the dataset in jamovi, then navigate to the 'Analyses' tab and choose 'Exploration', then 'Descriptives' from the pulldown menu. Place 'Distance_walked' in the Variables box. Next, go to the 'Statistics' pulldown below and make sure that 'Mean' and 'Standard deviation' are checked. The Descriptives table will show that the Mean is 1.22793 and the Standard deviation is 1.13912 km. To get the coefficient of variation, we need to divide: 1.13912/1.22793 = 0.927675. As a percentage this is 92.7675%, rounded to 1 decimal place gives 92.8."
   ),
   # Q9 - numeric, 4 significant figures
   list(id = "q9", type = "numeric", sigfigs = 4,

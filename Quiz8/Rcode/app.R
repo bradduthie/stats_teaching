@@ -114,69 +114,76 @@ check_question <- function(q, answer) {
   stop("Unknown question type: ", q$type)
 }
 
-# ---------- Quiz content: Week 9 (Canvas; presented as Quiz 8 after the skipped week) ----------
+# ---------- Quiz content ----------
 questions <- list(
   list(
     id = "q1", type = "numeric", correct = 61, tolerance = 0, integer = TRUE,
     text = "<p><strong>Diving data for Questions 1–4</strong></p><p>You recorded the diving behaviour of grey seals, California sea lions, and Southern sea lions during the day and night. If pinnipeds are equally likely to dive during the day and night, what should be the expected count of day dives for this dataset? Write your answer as an <strong>integer</strong>.</p>",
-    explanation = "There are 122 observations and two possible dive times. If day and night dives are equally likely, the expected count for each is 122/2 = 61."
+    explanation = "There are 122 observations in this dataset, and dive time can be either day or night, giving two possible outcomes. If day and night dives are equally likely, the expected proportion for each outcome is 1/2 = 0.5. Consequently, the expected count of day dives is the total sample size multiplied by this proportion: 122 × 0.5 = 122/2 = 61. The expected count of night dives is also 61, but the question asks specifically for the expected count of day dives."
   ),
   list(
     id = "q2", type = "single",
-    text = "Test the null hypothesis that there is no difference between expected and observed dive-time counts, assuming equal expected counts of day and night dives. From the Chi-square goodness-of-fit test in Jamovi, what should you conclude?",
+    text = "Test the null hypothesis that there is no difference between expected and observed dive-time counts, assuming equal expected counts of day and night dives. From the Chi-square goodness-of-fit test in jamovi, what should you conclude?",
     options = c("Reject the null hypothesis because the Chi-square test statistic is greater than 0.05", "Do not reject the null hypothesis because the Chi-square test statistic is greater than 0.05", "Reject the null hypothesis because the p-value is greater than 0.05", "Do not reject the null hypothesis because the p-value is greater than 0.05", "Reject the null hypothesis because the Chi-square test statistic is greater than the p-value", "Do not reject the null hypothesis because the Chi-square test statistic is greater than the p-value"),
     correct = "Do not reject the null hypothesis because the p-value is greater than 0.05",
-    explanation = "In Frequencies → N Outcomes: Chi-Square Goodness of Fit, put Dive_time in the variable box. The statistic is 0.52459 and p = 0.46889. Since p > 0.05, do not reject the null hypothesis of equal day and night frequencies. The decision is based on the p-value, not on comparing the test statistic itself with 0.05."
+    explanation = "To answer this question, navigate to the Analyses tab in jamovi and select 'Frequencies', then 'N Outcomes: Chi-Square Goodness of Fit' from the pull-down menu. In the panel that opens, put 'Dive_time' into the variable box. The Chi-Square Goodness of Fit table will appear in the right panel. The Chi-square statistic is 0.52459, and the p-value is 0.46889. Because p > 0.05, do not reject the null hypothesis that the expected and observed dive-time counts are the same, with equal expected counts of day and night dives. As always, reject the null hypothesis if p < 0.05; the decision is based on the p-value, not on comparing the Chi-square statistic itself with 0.05 or with the p-value."
   ),
   list(
     id = "q3", type = "numeric", correct = 0.0119, tolerance = 0, decimals = 4,
     text = "Use a Chi-square goodness-of-fit test to see whether observations are equally frequent for all three pinniped species. What is the p-value? Report your answer to <strong>4 decimal places</strong>.",
-    explanation = "Run the goodness-of-fit test with Species as the variable. The Chi-square statistic is 8.86885 and the unrounded p-value is 0.01186, which is 0.0119 to four decimal places. Since p < 0.05, reject equal frequencies across the three species; the expected count for each is 40.666."
+    explanation = "To answer this question, navigate to the Analyses tab in jamovi and select 'Frequencies', then 'N Outcomes: Chi-Square Goodness of Fit' from the pull-down menu. In the panel that opens, put 'Species' into the variable box. The Chi-Square Goodness of Fit table will appear in the right panel along with the p-value. The expected count is 40.666 for each of the three species. The Chi-square statistic is 8.86885, and the unrounded p-value is 0.01186, which is 0.0119 to four decimal places. Because p < 0.05, reject the null hypothesis that the expected dive frequencies are the same as the observed dive frequencies; the observations are not equally frequent across all three species."
   ),
   list(
     id = "q4", type = "numeric", correct = 2.3348, tolerance = 0.02, min_decimals = 2,
     text = "Now test the null hypothesis that there is no association between species and dive time. What is the Chi-square test statistic? Report your answer to <strong>2 or more decimal places</strong>.",
-    explanation = "Use Frequencies → Independent Samples: Chi-Square Test of Association, with Species in Rows and Dive_time in Columns (or vice versa). The Chi-square statistic is 2.33476 and p = 0.31118. Canvas allows an absolute margin of 0.02 around 2.3348."
+    explanation = "To answer this question, navigate to the Analyses tab in jamovi and select 'Frequencies', then 'Independent Samples: Chi-Square Test of Association' from the pull-down menu. In the panel that opens, put 'Species' into the Rows box and 'Dive_time' into the Columns box; the order does not matter, so reversing these is fine. The contingency tables and test output will appear in the right panel. The Chi-square statistic is 2.33476, and the p-value is 0.31118. Because p > 0.05, do not reject the null hypothesis that there is no association between species and dive time. The accepted absolute margin is 0.02 around 2.3348."
   ),
   list(
     id = "q5", type = "single",
     text = "Again, test the null hypothesis that there is no association between species and dive time. What is the most appropriate conclusion?",
     options = c("Reject the null hypothesis because the Chi-square value is less than 0.05", "Do not reject the null hypothesis because the Chi-square value is greater than 0.05", "Reject the null hypothesis because the p-value is less than 0.05", "Do not reject the null hypothesis because the p-value is less than 0.05", "Reject the null hypothesis because the p-value is greater than 0.05", "Do not reject the null hypothesis because the p-value is greater than 0.05"),
     correct = "Do not reject the null hypothesis because the p-value is greater than 0.05",
-    explanation = "The association test gives Chi-square = 2.33476 and p = 0.31118. Because p > 0.05, do not reject the null hypothesis of no association between species and dive time."
+    explanation = "To answer this question, navigate to the Analyses tab in jamovi and select 'Frequencies', then 'Independent Samples: Chi-Square Test of Association' from the pull-down menu. In the panel that opens, put 'Species' into the Rows box and 'Dive_time' into the Columns box; the order does not matter, so reversing these is fine. The contingency tables and test output will appear in the right panel. The Chi-square statistic is 2.33476, and the p-value is 0.31118. Because p > 0.05, do not reject the null hypothesis that there is no association between species and dive time. The Chi-square statistic itself is not compared with 0.05; the conclusion follows from the p-value."
   ),
   list(
     id = "q6", type = "numeric", correct = 4.6207, tolerance = 0.02, min_decimals = 2,
     text = "<p><strong>Colleague observations for Questions 6–7</strong></p><p>A colleague observed pinnipeds at a different location and reported these counts:</p><table class=\"data-table\"><thead><tr><th>Species</th><th>Count</th></tr></thead><tbody><tr><td>California sea lion</td><td>15</td></tr><tr><td>Grey seal</td><td>6</td></tr><tr><td>Southern sea lion</td><td>8</td></tr></tbody></table><p>Run a Chi-square goodness-of-fit test for equal species frequencies. What is the test statistic? Report your answer to <strong>2 or more decimal places</strong>.</p>",
-    explanation = "Create two columns, Species and Counts, and enter the three species and their counts. In the goodness-of-fit test, put Species in the variable box and Counts in 'Counts (optional)'. The expected count is 29/3 for each species, giving Chi-square = 4.62069 and p = 0.09923. Canvas allows an absolute margin of 0.02 around 4.6207."
+    explanation = "First create a new dataset in jamovi with two columns, 'Species' and 'Counts', and enter California sea lion with a count of 15, Grey seal with a count of 6, and Southern sea lion with a count of 8. With these data input, navigate to the Analyses tab and select 'Frequencies', then 'N Outcomes: Chi-Square Goodness of Fit' from the pull-down menu. In the panel that opens, put 'Species' into the variable box, then put 'Counts' into the 'Counts (optional)' box. The Chi-Square Goodness of Fit table will appear in the right panel along with the p-value. The total count is 15 + 6 + 8 = 29, so the expected count under equal frequencies is 29/3 = 9.667 for each species. The Chi-square statistic is 4.62069, and the p-value is 0.09923. Because p > 0.05, do not reject the null hypothesis that the expected dive frequencies are the same as the observed dive frequencies. In plain language, there is no evidence that dive frequencies differ among the three species. The accepted absolute margin is 0.02 around 4.6207."
   ),
   list(
     id = "q7", type = "single",
     text = "Based on the colleague-observation goodness-of-fit test in Question 6, what should you tell your colleague?",
     options = c("There is no evidence that there is a difference in dive frequency among the three species", "There is strong evidence that there is a difference in dive frequency among the three species", "California sea lions clearly dive more frequently than the other two species", "A Chi-square goodness-of-fit test is not possible with these data"),
     correct = "There is no evidence that there is a difference in dive frequency among the three species",
-    explanation = "The test gives Chi-square = 4.62069 and p = 0.09923. Since p > 0.05, do not reject equal expected and observed frequencies. There is no statistically significant evidence of different frequencies among the three species; this does not prove that their frequencies are identical."
+    explanation = "First create a new dataset in jamovi with two columns, 'Species' and 'Counts', and enter California sea lion with a count of 15, Grey seal with a count of 6, and Southern sea lion with a count of 8. With these data input, navigate to the Analyses tab and select 'Frequencies', then 'N Outcomes: Chi-Square Goodness of Fit' from the pull-down menu. In the panel that opens, put 'Species' into the variable box, then put 'Counts' into the 'Counts (optional)' box. The Chi-Square Goodness of Fit table will appear in the right panel along with the p-value. The total count is 29, so the expected count under equal frequencies is 29/3 = 9.667 for each species. The Chi-square statistic is 4.62069, and the p-value is 0.09923. Because p > 0.05, do not reject the null hypothesis that the expected dive frequencies are the same as the observed dive frequencies. In plain language, there is no evidence that dive frequencies differ among the three species. This does not prove that their frequencies are identical, so we should not claim either strong evidence of a difference or that California sea lions clearly dive more frequently."
   ),
   list(
     id = "q8", type = "single",
     text = "<p><strong>Angola soils for Questions 8–10</strong></p><p>Use the Angola_soils.csv dataset. Suppose that you want to test whether different pairs of nutrient concentrations (Nitrogen, Potassium, and Phosphorus) are significantly correlated. For which pair would a Pearson product-moment correlation test be appropriate?</p>",
     options = c("Nitrogen and Potassium", "Nitrogen and Phosphorus", "Potassium and Phosphorus", "Any combination of nutrient variables would be appropriate", "No combination of nutrient variables would be appropriate"),
     correct = "Nitrogen and Phosphorus",
-    explanation = "Shapiro–Wilk tests do not reject normality for Nitrogen or Phosphorus (both p > 0.05), so a Pearson correlation is appropriate for that pair. Potassium is clearly non-normal (p < 0.05), so pairs containing Potassium should use Spearman's rank correlation instead."
+    explanation = "To answer this question, we need to run a Shapiro–Wilk test of normality on each of the three nutrient variables. In jamovi, go to Exploration, then choose 'Descriptives' from the pull-down menu. Place all three nutrient variables, 'Nitrogen', 'Potassium', and 'Phosphorus', into the Variables box, then select the 'Shapiro–Wilk' test from the Statistics pull-down menu below. A table of Descriptives will appear and reveal that for Nitrogen and Phosphorus, p > 0.05, so we do not reject normality for either variable and a Pearson product-moment correlation is appropriate for these two variables. In contrast, the p-value for Potassium is much less than 0.05, meaning that we reject the null hypothesis that it is normally distributed. Consequently, a Spearman rank correlation coefficient would be more appropriate for pairs containing Potassium."
   ),
   list(
     id = "q9", type = "numeric", correct = 0.9402, tolerance = 0.02, min_decimals = 2,
     text = "Run the most appropriate test of the null hypothesis that Nitrogen and Potassium concentrations are not correlated. What is the p-value? Report your answer to <strong>2 or more decimal places</strong>.",
-    explanation = "Because Potassium is non-normal, use Spearman's rank correlation. In Regression → Correlation Matrix, select Nitrogen and Potassium and choose only Spearman. The p-value is approximately 0.94024, so do not reject the null hypothesis of no correlation. Canvas allows an absolute margin of 0.02 around 0.9402."
+    explanation = "Because the Shapiro–Wilk test in Question 8 shows that Potassium is not normally distributed, a Spearman rank correlation coefficient test is needed. To run this test, navigate to the Analyses tab in jamovi and choose 'Regression' from the toolbar, then select 'Correlation Matrix' from the pull-down menu. Place 'Nitrogen' and 'Potassium' into the box on the right. Make sure that only 'Spearman' is selected. From the output table, the p-value is 0.94024. Because p > 0.05, do not reject the null hypothesis that Nitrogen and Potassium concentrations are not correlated; there is no evidence of a correlation between them. The accepted absolute margin is 0.02 around 0.9402."
   ),
   list(
     id = "q10", type = "single",
     text = "Run the most appropriate test of the null hypothesis that Nitrogen and Phosphorus concentrations are not correlated. What should you conclude, and why?",
     options = c("There is no evidence that Nitrogen and Phosphorus concentrations are correlated", "There is evidence that Nitrogen and Phosphorus concentrations are correlated", "There is evidence that Nitrogen and Phosphorus are not normally distributed", "There is evidence that Nitrogen and Phosphorus are negatively correlated", "None of the above choices are correct"),
     correct = "There is no evidence that Nitrogen and Phosphorus concentrations are correlated",
-    explanation = "Both variables pass the intended normality check, so use Pearson's product-moment correlation. The correlation is r = 0.01253 with p = 0.93188. Because p > 0.05, do not reject the null hypothesis of no correlation; there is no evidence of a positive or negative linear association."
+    explanation = "Because the Shapiro–Wilk tests in Question 8 do not reject normality for Nitrogen or Phosphorus, a Pearson product-moment correlation is most appropriate to use. To run this test, navigate to the Analyses tab in jamovi and choose 'Regression' from the toolbar, then select 'Correlation Matrix' from the pull-down menu. Place 'Nitrogen' and 'Phosphorus' into the box on the right. Make sure that only 'Pearson' is selected. From the output table, the correlation coefficient is r = 0.01253, and the p-value is 0.93188. Because p > 0.05, do not reject the null hypothesis that Nitrogen and Phosphorus concentrations are not correlated. There is no evidence that Nitrogen and Phosphorus concentrations are correlated, either positively or negatively; the normality tests also provide no evidence that either variable is non-normal."
   )
 )
+
+# ---------- Public stats-book links ----------
+stats_chapter <- function(number, label = NULL) {
+  if (is.null(label)) label <- paste("Chapter", number)
+  tags$a(href = paste0("https://bradduthie.github.io/stats/Chapter_", number, ".html"),
+         label, target = "_blank", rel = "noopener noreferrer")
+}
 
 # ---------- UI ----------
 ui <- fluidPage(
@@ -205,12 +212,22 @@ ui <- fluidPage(
   ),
   div(
     id = "quiz-container", titlePanel("Statistics Quiz 8"),
-    div(style = "margin-bottom: 25px; line-height: 1.45;",
-        tags$p("This quiz focuses on the Week 9 lab material. Download ",
-               tags$a(href = "https://bradduthie.github.io/stats_teaching/Quiz8/dive_data.csv", "dive_data.csv", download = "dive_data.csv"),
-               " for Questions 1–4 and ",
-               tags$a(href = "https://bradduthie.github.io/stats_teaching/Quiz8/Angola_soils.csv", "Angola_soils.csv", download = "Angola_soils.csv"),
-               " for Questions 8–10. Questions 6–7 use the colleague observations shown in the quiz. You can revise and resubmit your answers.")),
+    wellPanel(
+      id = "quiz-intro",
+      tags$h4("Before you start"),
+      tags$p("This practice quiz covers Chi-square tests and correlation. See ",
+             stats_chapter(29, "Chapter 29: Frequency and count data"), ", ",
+             stats_chapter(30, "Chapter 30: Correlation"), ", and ",
+             stats_chapter(31, "Chapter 31: Analysis of counts and correlations"), " in the stats book."),
+      tags$p("For Questions 1–4, download the ",
+             tags$strong(tags$a(href = "https://bradduthie.github.io/stats_teaching/Quiz8/dive_data.csv", "dive_data.csv", download = "dive_data.csv")),
+             " dataset. It contains day and night diving observations for grey seals, California sea lions, and Southern sea lions."),
+      tags$p("For Questions 8–10, download the ",
+             tags$strong(tags$a(href = "https://bradduthie.github.io/stats/data/Angola_soils.csv", "Angola_soils.csv", download = "Angola_soils.csv")),
+             " dataset introduced in ", stats_chapter(28, "Chapter 28: ANOVA and associated tests"),
+             ". Questions 6–7 use the colleague observations shown in the quiz."),
+      tags$p("There is no time limit, and you can revise and resubmit your answers.")
+    ),
     uiOutput("quiz_ui"), actionButton("submit", "Submit Answers", class = "btn-primary btn-lg"), br(), br()
   ),
   div(id = "results-container", uiOutput("results"))

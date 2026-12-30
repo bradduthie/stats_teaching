@@ -1,7 +1,7 @@
 Quiz 2
 =========================
 
-This quiz will test your understanding of the concepts in [Chapter 4](https://bradduthie.github.io/stats/Chapter_4.html), [Chapter 5](https://bradduthie.github.io/stats/Chapter_5.html), [Chapter 6](https://bradduthie.github.io/stats/Chapter_6.html), and [Chapter 7](https://bradduthie.github.io/stats/Chapter_7.html) of the textbook. This content includes background statistical concepts such as populations and samples, variable types, units of measurement, and the propogation of errors.
+This quiz will test your understanding of the concepts in [Chapter 4](https://bradduthie.github.io/stats/Chapter_4.html), [Chapter 5](https://bradduthie.github.io/stats/Chapter_5.html), [Chapter 6](https://bradduthie.github.io/stats/Chapter_6.html), and [Chapter 7](https://bradduthie.github.io/stats/Chapter_7.html) of the textbook. This content includes background statistical concepts such as populations and samples, variable types, units of measurement, and the propagation of errors.
 
 There are two related datasets that you will need to answer the questions in this quiz. The first dataset [Quiz_2_subject_data.xlsx](http://bradduthie.github.io/stats_teaching/Quiz2/Quiz_2_subject_data.xlsx) is a spreadsheet with observations of the number of hours of recorded sleep in a night for students studying 5 different subjects. 
 
@@ -83,7 +83,7 @@ Answer 5
 
 31.64 {Fill in the blank numeric input with no margin for error allowed}
 
-[Correct answer: 31.64 -- If incorrect, write: Incorrect. In jamovi, you need to choose 'Daily_miles_driven' as a variable, then split it by 'Driving_license' (see Chapter 8 of the textbook for examples). This gives you a mean value of 19.7727 miles driven. To convert using the assumption that 1 mile equals 1.6 km, we just need to multiply 1.97727 by 1.6, $19.7727\times1.6=31.64$.]
+[Correct answer: 31.64 -- If incorrect, write: Incorrect. In jamovi, you need to choose 'Daily_miles_driven' as a variable, then split it by 'Driving_license' (see Chapter 8 of the textbook for examples). This gives you a mean value of 19.7727 miles driven. To convert using the assumption that 1 mile equals 1.6 km, we just need to multiply 19.7727 by 1.6, $19.7727\times1.6=31.64$.]
 
 
 Question 6
@@ -95,7 +95,7 @@ Answer 6
 --------------------------
 
 2.7 {Fill in the blank numeric input with no margin for error allowed}
-[Correct answer: 2.7 -- If incorrect, write: In jamovi, you need to calculate descriptive statistics with the variable 'Distance_walked' split by 'Driving_licence'.  See Chapter 8 of the textbook for an explanation of how to do this. Also remember to correctly calculate significant figures. In this case, you therefore need to report to 1 decimal.]
+[Correct answer: 2.7 -- If incorrect, write: In jamovi, you need to calculate descriptive statistics with the variable 'Distance_walked' split by 'Driving_license'.  See Chapter 8 of the textbook for an explanation of how to do this. Also remember to correctly calculate significant figures. In this case, you therefore need to report to 1 decimal.]
 
 Question 7
 ---------------------------
@@ -117,12 +117,12 @@ Answer 8
 --------------------------
 
 0.2 {Fill in the blank numeric input with no margin for error allowed}
-[Correct answer: 0.2 -- If incorrect, write: You can find this answer in Jamovi by going to 'Exploration' and selecting 'Descriptives', then putting 'Distance_walked_error' in the variables columns. Make sure that the check box 'Minimum' is ticked under Statistics, and you will see a minimum of 0.200 in the output. Answering to 1 decimal place then gives 0.2.]
+[Correct answer: 0.2 -- If incorrect, write: You can find this answer in jamovi by going to 'Exploration' and selecting 'Descriptives', then putting 'Distance_walked_error' in the variables columns. Make sure that the check box 'Minimum' is ticked under Statistics, and you will see a minimum of 0.200 in the output. Answering to 1 decimal place then gives 0.2.]
 
 Question 9
 ---------------------------
 
-Find the students with ID = 1 and ID = 2 (these will be the first two rows, unless you have resorted the data). Consider the total distance walked per day (column 'Distance_walked'), and the error associated with this distance ('Distance_walked_error'), for both students (i.e., ID = 1 and ID = 2). What is the error estimate of their combined distance walked? Write your answer to 3 decimal places, and do not include units in your answer.
+Find the students with ID = 1 and ID = 2 (these will be the first two rows, unless you have re-sorted the data). Consider the total distance walked per day (column 'Distance_walked'), and the error associated with this distance ('Distance_walked_error'), for both students (i.e., ID = 1 and ID = 2). What is the error estimate of their combined distance walked? Write your answer to 3 decimal places, and do not include units in your answer.
 
 Answer 9
 --------------------------

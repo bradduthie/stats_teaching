@@ -87,14 +87,14 @@ Answer 5
 - [ ] $12 > 4$ [Correct! 12 is greater than 4, so this is true]
 - [ ] $-14 > -5$ [Incorrect. Negative 14 is less than negative 5 (the magnitude of 14 is, of course, greater than 5, but since these are negative numbers, bigger numbers are lower in value).]
 - [ ] $1/2 \leq 0.5$ [Correct! 1/2 is equal to 0.5, so 1/2 is less than or equal to 0.5 is also true.]
-- [ ] $4 > 2^2$ [Correct! 4 is equal to two squared, so 4 is greater than 2 squared is also true]
+- [ ] $4 \geq 2^2$ [Correct! 4 is equal to two squared, so 4 is greater than or equal to 2 squared is also true]
 - [ ] $4 \leq 16^{1/2}$ [Correct! 4 is equal to 16 raised to the 1/2, so 4 is less than or equal to 16 raised to the 1/2 is also true]
 - [ ] $20 \geq 20.1$ [Incorrect. The value 20 is not greater than or equal to 20.1. The value 20 is less than 20.1. That is, 20 < 20.1, so this option is false.]
 - [ ] $100 > 1000$ [Incorrect. 100 is less than 1000, so this option is false. Instead, 100 < 1000]
 - [ ] $2 > e^{1}$ [Incorrect. Euler's number is approximately equal to 2.718282, so it is greater than 2. That is, $2 < e^1$.]
 
 
-For the next 5 questions, you need to download the [Quiz 1 dataset](http://bradduthie.github.io/stats_teaching/quiz1_data.xlsx). This dataset is given to you in a format that is not tidy, so you will need to make the dataset tidy before answering Questions 6-10. 
+For the next 5 questions, you need to download the [Quiz 1 dataset](https://bradduthie.github.io/stats_teaching/Quiz1/quiz1_data.xlsx). This dataset is given to you in a format that is not tidy, so you will need to make the dataset tidy before answering Questions 6-10. 
 ---------------------------------------------------------------------
 
 
@@ -167,7 +167,7 @@ In the Quiz 1 dataset, how many missing data values are there? Write your answer
 Tidy data
 ------------------------------------------------
 
-Note, to see what your tidy dataset should look like, [see here](http://bradduthie.github.io/stats_teaching/quiz1_data.csv)
+Note, to see what your tidy dataset should look like, [see here](https://bradduthie.github.io/stats_teaching/Quiz1/quiz1_data.csv)
 
 
 

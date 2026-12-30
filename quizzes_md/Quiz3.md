@@ -57,7 +57,7 @@ Answer 4
 
 0.5
 
-[Correct answer: 0.5 -- If incorrect, write: To calculate this, you needed to open the dataset in Jamovi, then navigate to the 'Analyses' tab and choose 'Exploration', then 'Descriptives' from the pulldown menu. Place 'Sleep' in the Variables box. Next, go to the 'Statistics' pulldown below and make sure that 'Percentiles' is checked. You should see a 25th percentile value in the Descriptives table of 6.74, which should be rounded to 1 decimal place, 6.7.]
+[Correct answer: 0.5 -- If incorrect, write: To calculate this, you needed to open the dataset in jamovi, then navigate to the 'Analyses' tab and choose 'Exploration', then 'Descriptives' from the pulldown menu. Place 'Sleep' in the Variables box. Next, go to the 'Statistics' pulldown below and make sure that 'Percentiles' is checked. The inter-quartile range is the difference between the 75th percentile (Q3 = 7.2) and the 25th percentile (Q1 = 6.7), so IQR = 7.2 - 6.7 = 0.5.]
 
 
 Question 5
@@ -92,10 +92,10 @@ In other words, which of the below has the highest standard deviation in hours s
 Answer 6
 --------------------------
 
-- Biology [Incorrect. To find the answer, you needed to open the dataset in jamovi, then navigate to the 'Analyses' tab and choose 'Exploration', then 'Descriptives' from the pulldown menu. Place 'Studying_per_week' in the Variables box, then 'Favourite_subject' in the Splity by box. Next, go to the 'Statistics' pulldown below and make sure that 'Standard deviation' is checked. You should see a Descriptives table of standard deviations broken down by favourite subject.]
-- Chemistry [Incorrect. To find the answer, you needed to open the dataset in jamovi, then navigate to the 'Analyses' tab and choose 'Exploration', then 'Descriptives' from the pulldown menu. Place 'Studying_per_week' in the Variables box, then 'Favourite_subject' in the Splity by box. Next, go to the 'Statistics' pulldown below and make sure that 'Standard deviation' is checked. You should see a Descriptives table of standard deviations broken down by favourite subject.]
-- Maths [Incorrect. To find the answer, you needed to open the dataset in jamovi, then navigate to the 'Analyses' tab and choose 'Exploration', then 'Descriptives' from the pulldown menu. Place 'Studying_per_week' in the Variables box, then 'Favourite_subject' in the Splity by box. Next, go to the 'Statistics' pulldown below and make sure that 'Standard deviation' is checked. You should see a Descriptives table of standard deviations broken down by favourite subject.]
-- Music [Incorrect. To find the answer, you needed to open the dataset in jamovi, then navigate to the 'Analyses' tab and choose 'Exploration', then 'Descriptives' from the pulldown menu. Place 'Studying_per_week' in the Variables box, then 'Favourite_subject' in the Splity by box. Next, go to the 'Statistics' pulldown below and make sure that 'Standard deviation' is checked. You should see a Descriptives table of standard deviations broken down by favourite subject.] 
+- Biology [Incorrect. To find the answer, you needed to open the dataset in jamovi, then navigate to the 'Analyses' tab and choose 'Exploration', then 'Descriptives' from the pulldown menu. Place 'Studying_per_week' in the Variables box, then 'Favourite_subject' in the Split by box. Next, go to the 'Statistics' pulldown below and make sure that 'Standard deviation' is checked. You should see a Descriptives table of standard deviations broken down by favourite subject.]
+- Chemistry [Incorrect. To find the answer, you needed to open the dataset in jamovi, then navigate to the 'Analyses' tab and choose 'Exploration', then 'Descriptives' from the pulldown menu. Place 'Studying_per_week' in the Variables box, then 'Favourite_subject' in the Split by box. Next, go to the 'Statistics' pulldown below and make sure that 'Standard deviation' is checked. You should see a Descriptives table of standard deviations broken down by favourite subject.]
+- Maths [Incorrect. To find the answer, you needed to open the dataset in jamovi, then navigate to the 'Analyses' tab and choose 'Exploration', then 'Descriptives' from the pulldown menu. Place 'Studying_per_week' in the Variables box, then 'Favourite_subject' in the Split by box. Next, go to the 'Statistics' pulldown below and make sure that 'Standard deviation' is checked. You should see a Descriptives table of standard deviations broken down by favourite subject.]
+- Music [Incorrect. To find the answer, you needed to open the dataset in jamovi, then navigate to the 'Analyses' tab and choose 'Exploration', then 'Descriptives' from the pulldown menu. Place 'Studying_per_week' in the Variables box, then 'Favourite_subject' in the Split by box. Next, go to the 'Statistics' pulldown below and make sure that 'Standard deviation' is checked. You should see a Descriptives table of standard deviations broken down by favourite subject.] 
 - Psychology [Correct!]
 
 
@@ -112,7 +112,7 @@ Answer 7
 
 -0.19
 
-[Correct answer: -0.19 -- If incorrect, write: To answer this question, you needed to go to the Data tab in Jamovi and Compute a new variable. Choose LN from the function box ($f_{x}$), then put 'Distance_walked' within the parentheses, so the formula reads "=LN(Distance_walked)". Once this new column is created, you then need to go to Exploration and Descriptives, and put the newly created logged Distance walked in the 'Variables' box.  You will see that the mean of the logged dataset is -0.188, which to 2 significant figures is -0.19.]
+[Correct answer: -0.19 -- If incorrect, write: To answer this question, you needed to go to the Data tab in jamovi and Compute a new variable. Choose LN from the function box ($f_{x}$), then put 'Distance_walked' within the parentheses, so the formula reads "=LN(Distance_walked)". Once this new column is created, you then need to go to Exploration and Descriptives, and put the newly created logged Distance walked in the 'Variables' box.  You will see that the mean of the logged dataset is -0.188, which to 2 significant figures is -0.19.]
 
 Question 8
 ---------------------------
@@ -126,7 +126,7 @@ Answer 8
 
 92.8 
 
-[Correct answer: 92.8  -- If incorrect, write: To calculate this, you needed to open the dataset in Jamovi, then navigate to the 'Analyses' tab and choose 'Exploration', then 'Descriptives' from the pulldown menu. Place 'Distance_walked' in the Variables box. Next, go to the 'Statistics' pulldown below and make sure that 'Mean' and 'Standard deviation' are checked. The Descriptives table will show that the Mean is 1.22793 and the Standard deviation is 1.13912 km, respectively. To get the coefficient of deviation, we need to divide, 1.13912/1.22793 = 0.927675. If we express this as a percentage, then the value is 92.68293. Rounded to 1 decimal place, we get our answer of 92.8.]
+[Correct answer: 92.8  -- If incorrect, write: To calculate this, you needed to open the dataset in jamovi, then navigate to the 'Analyses' tab and choose 'Exploration', then 'Descriptives' from the pulldown menu. Place 'Distance_walked' in the Variables box. Next, go to the 'Statistics' pulldown below and make sure that 'Mean' and 'Standard deviation' are checked. The Descriptives table will show that the Mean is 1.22793 and the Standard deviation is 1.13912 km, respectively. To get the coefficient of variation, we need to divide, 1.13912/1.22793 = 0.927675. If we express this as a percentage, then the value is 92.7675. Rounded to 1 decimal place, we get our answer of 92.8.]
 
 Question 9
 ---------------------------
@@ -148,9 +148,9 @@ Which of the following variables has the highest standard deviation?
 Answer 10
 --------------------------
 
-- Age [Incorrect. To calculate this, you needed to open the dataset in Jamovi, then navigate to the 'Analyses' tab and choose 'Exploration', then 'Descriptives' from the pulldown menu. Place 'Age', 'Sleep', 'Distance_walked', and 'Lung_capacity' in the Variables box. Make sure that Std deviation is checked in the Statistics options below. A table will be made showing statistics for each of the 4 variables. The variable with the largest standard deviation is Lung Capacity, which has a standard deviation of 9.50.]
-- Sleep [Incorrect. To calculate this, you needed to open the dataset in Jamovi, then navigate to the 'Analyses' tab and choose 'Exploration', then 'Descriptives' from the pulldown menu. Place 'Age', 'Sleep', 'Distance_walked', and 'Lung_capacity' in the Variables box. Make sure that Std deviation is checked in the Statistics options below. A table will be made showing statistics for each of the 4 variables. The variable with the largest standard deviation is Lung Capacity, which has a standard deviation of 9.50.]
-- Distance walked [Incorrect. To calculate this, you needed to open the dataset in Jamovi, then navigate to the 'Analyses' tab and choose 'Exploration', then 'Descriptives' from the pulldown menu. Place 'Age', 'Sleep', 'Distance_walked', and 'Lung_capacity' in the Variables box. Make sure that Std deviation is checked in the Statistics options below. A table will be made showing statistics for each of the 4 variables. The variable with the largest standard deviation is Lung Capacity, which has a standard deviation of 9.50.]
+- Age [Incorrect. To calculate this, you needed to open the dataset in jamovi, then navigate to the 'Analyses' tab and choose 'Exploration', then 'Descriptives' from the pulldown menu. Place 'Age', 'Sleep', 'Distance_walked', and 'Lung_capacity' in the Variables box. Make sure that Std deviation is checked in the Statistics options below. A table will be made showing statistics for each of the 4 variables. The variable with the largest standard deviation is Lung Capacity, which has a standard deviation of 9.50.]
+- Sleep [Incorrect. To calculate this, you needed to open the dataset in jamovi, then navigate to the 'Analyses' tab and choose 'Exploration', then 'Descriptives' from the pulldown menu. Place 'Age', 'Sleep', 'Distance_walked', and 'Lung_capacity' in the Variables box. Make sure that Std deviation is checked in the Statistics options below. A table will be made showing statistics for each of the 4 variables. The variable with the largest standard deviation is Lung Capacity, which has a standard deviation of 9.50.]
+- Distance walked [Incorrect. To calculate this, you needed to open the dataset in jamovi, then navigate to the 'Analyses' tab and choose 'Exploration', then 'Descriptives' from the pulldown menu. Place 'Age', 'Sleep', 'Distance_walked', and 'Lung_capacity' in the Variables box. Make sure that Std deviation is checked in the Statistics options below. A table will be made showing statistics for each of the 4 variables. The variable with the largest standard deviation is Lung Capacity, which has a standard deviation of 9.50.]
 - Lung capacity [Correct!]
 
 
